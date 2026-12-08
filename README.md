@@ -48,6 +48,8 @@ https://<你的用户名>.github.io/<仓库名>/
    横图可以顺便加 `aspect: 1.33`，不加也能正常显示。
 3. 在源工程执行 `npm run build`，把 `dist` 里的 `index.html`、`assets/`、`photos/` 覆盖到本文件夹，然后 `git add -A && git commit && git push`。
 
+> 如果换图后线上还是旧图（浏览器或 CDN 缓存），把 `src/data/photos.ts` 里的 `PHOTO_VERSION` 改一个数字（比如 `'4'`）再重新构建即可，所有照片地址会换成新版本，强制重新加载。
+
 ## 交互
 
 - 鼠标：拖拽旋转、滚轮缩放、点击照片推近/再点开大图
