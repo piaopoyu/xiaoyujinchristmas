@@ -35,10 +35,22 @@ https://<你的用户名>.github.io/<仓库名>/
 - `.nojekyll` 用来关闭 Jekyll 处理，避免静态资源被忽略。
 - 所有资源都使用相对路径，因此部署在 `/<仓库名>/` 这样的子路径下也能正常加载。
 - 手势识别需要摄像头，GitHub Pages 是 HTTPS，浏览器会正常弹出授权；模型文件从 CDN 下载，需要联网。
-- 更换照片：修改源工程 `christmas-tree-main/christmas-tree-main/src/data/photos.ts` 与 `public/photos`，重新 `npm run build`，再把 `dist` 里的文件覆盖到本文件夹。
+
+## 加照片（以后要加就这么做）
+
+照片文件名就是序号，`photos/1.jpg`、`2.jpg`、`3.jpg`…… 数组顺序 = 展示顺序，第 N 条对应 `N.jpg`。
+
+1. 把新图按序号放进源工程的 `christmas-tree-main/christmas-tree-main/public/photos/`，例如 `12.jpg`（竖图 jpg 就行，不用改尺寸/画质）。
+2. 打开 `src/data/photos.ts`，在 `PHOTO_META` 数组末尾加一条，只需要标题和描述：
+   ```ts
+   { title: '新年快乐', date: '', desc: '新的一年也要一起过。' },
+   ```
+   横图可以顺便加 `aspect: 1.33`，不加也能正常显示。
+3. 在源工程执行 `npm run build`，把 `dist` 里的 `index.html`、`assets/`、`photos/` 覆盖到本文件夹，然后 `git add -A && git commit && git push`。
 
 ## 交互
 
 - 鼠标：拖拽旋转、滚轮缩放、点击照片推近/再点开大图
 - 键盘：`←` `→` 切图，空格暂停，`1` 开始旅程，`2` 结尾，`T` 胶片栏，`R` 重播，`Esc` 返回
-- 手势：张开手掌散开、握拳聚合、左右挥手切图、手掌推近聚焦、捏合暂停
+- 手势查看照片：只识别左右挥动，一次挥动只切一张，切到第 11 张再往右挥会回到第 1 张（循环）
+- 手势其他：张开手掌散开、握拳聚合、手掌推近聚焦、捏合暂停
