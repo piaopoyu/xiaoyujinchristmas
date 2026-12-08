@@ -41,7 +41,7 @@ https://<你的用户名>.github.io/<仓库名>/
 照片文件名就是序号，`photos/1.jpg`、`2.jpg`、`3.jpg`…… 数组顺序 = 展示顺序，第 N 条对应 `N.jpg`。
 
 1. 把新图按序号放进源工程的 `christmas-tree-main/christmas-tree-main/public/photos/`，例如 `12.jpg`（竖图 jpg 就行，不用改尺寸/画质）。
-2. 生成首屏用的小图（长边 900px，约 80KB 一张，原图不动）：
+2. 生成首屏用的小图（长边 768px，约 55KB 一张，原图不动）：
    ```bash
    D:/anaconda/envs/xia/python.exe tools/make-web-photos.py
    ```
@@ -53,7 +53,7 @@ https://<你的用户名>.github.io/<仓库名>/
    横图可以顺便加 `aspect: 1.33`，不加也能正常显示。
 4. 在源工程执行 `npm run build`，把 `dist` 里的 `index.html`、`assets/`、`photos/` 覆盖到本文件夹，然后 `git add -A && git commit && git push`。
 
-> 如果换图后线上还是旧图（浏览器或 CDN 缓存），把 `src/data/photos.ts` 里的 `PHOTO_VERSION` 加一（现在是 `'4'`，下次改 `'5'`）再重新构建即可，所有照片地址会换成新版本，强制重新加载。
+> 如果换图后线上还是旧图（浏览器或 CDN 缓存），把 `src/data/photos.ts` 里的 `PHOTO_VERSION` 加一（现在是 `'5'`，下次改 `'6'`）再重新构建即可，所有照片地址会换成新版本，强制重新加载。
 
 ## 交互
 
