@@ -5,12 +5,55 @@
     <link rel="icon" type="image/svg+xml" href="./vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>christmas-tree</title>
-    <script type="module" crossorigin src="./assets/index-C_pfKW8B.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dp29vYOo.css">
-    <link rel="preload" as="image" crossorigin="anonymous" href="./photos/web/1.jpg?v=5">
-    <link rel="preload" as="image" crossorigin="anonymous" href="./photos/web/2.jpg?v=5">
+    <script type="module" crossorigin src="./assets/app.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/app.css">
+    <link rel="preload" as="image" crossorigin="anonymous" href="./photos/web/1.jpg?v=6">
+    <link rel="preload" as="image" crossorigin="anonymous" href="./photos/web/2.jpg?v=6">
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // 兜底：脚本 404（例如页面缓存了旧版本）或长时间白屏时，自动带时间戳重载一次
+      (function () {
+        function reloadWithBust() {
+          var u = new URL(location.href)
+          u.searchParams.set('r', String(Date.now()))
+          location.replace(u.toString())
+        }
+        function retryOnce() {
+          try {
+            var last = Number(sessionStorage.getItem('boot-retry') || 0)
+            if (Date.now() - last < 60000) return false
+            sessionStorage.setItem('boot-retry', String(Date.now()))
+          } catch (e) {
+            /* 无痕模式忽略 */
+          }
+          reloadWithBust()
+          return true
+        }
+        window.addEventListener(
+          'error',
+          function (e) {
+            if (e.target && e.target.tagName === 'SCRIPT') retryOnce()
+          },
+          true,
+        )
+        window.setTimeout(function () {
+          var root = document.getElementById('root')
+          if (!root || root.childElementCount > 0) return
+          if (retryOnce()) return
+          var box = document.createElement('div')
+          box.setAttribute(
+            'style',
+            'position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#000300;color:#f5e6c8;font:15px/1.6 system-ui,sans-serif;z-index:9999;text-align:center;padding:24px',
+          )
+          box.innerHTML =
+            '<div>资源加载失败，可能是网络波动或页面刚刚更新。</div>' +
+            '<button style="padding:10px 22px;border-radius:999px;border:1px solid rgba(245,230,200,.4);background:transparent;color:#f5e6c8;font-size:15px;cursor:pointer">重新加载</button>'
+          box.querySelector('button').onclick = reloadWithBust
+          document.body.appendChild(box)
+        }, 15000)
+      })()
+    </script>
   </body>
 </html>
